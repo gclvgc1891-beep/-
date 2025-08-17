@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💗地雷ガールの政治ニュース🖤</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Yomogi&display=swap');
+
+    :root{
+      --bg:#0f0a0f;
+      --ink:#f8e7ef;
+      --pink:#ff6aa5;
+      --hot:#ff004f;
+      --rose:#ff8ac8;
+      --magenta:#ea4baa;
+      --blue:#6aa8ff;
+      --badge:#111;
+      --card:#1a111a;
+      --accent:#ffd6e9;
+      --shadow:rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink); background: var(--bg);
+      font-family: ui-rounded, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background-image:
+        radial-gradient( circle at 10% 10%, rgba(255,106,165,.25) 0 20%, transparent 20.1%),
+        radial-gradient( circle at 80% 0, rgba(234,75,170,.18) 0 16%, transparent 16.1%),
+        radial-gradient( circle at 90% 70%, rgba(106,168,255,.12) 0 18%, transparent 18.1%),
+        linear-gradient(130deg, #0b0710, #120913 35%, #0b0710);
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(20,10,20,.85), rgba(20,10,20,.35));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .bar{max-width:980px;margin:auto; display:flex; align-items:center; gap:12px; padding:12px 14px}
+    .pfp{width:38px;height:38px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0 12%, #ffd6e9 13% 38%, #ff6aa5 39% 100%);
+      box-shadow: 0 0 0 3px var(--pink), 0 0 20px #ff5aa5aa inset;
+      display:inline-grid; place-items:center; font-size:20px}
+    .name{font-weight:800}
+    .name small{display:block;color:#ffb8d8;font-weight:600; font-size:11px; opacity:.9}
+    .actions{margin-left:auto;display:flex;gap:8px}
+    .btn{border:none; background:var(--magenta); color:#10060f; font-weight:800; padding:10px 14px; border-radius:999px; cursor:pointer; box-shadow:0 8px 18px rgba(234,75,170,.35);}
+    .btn.ghost{background:#201020; color:var(--ink); border:1px solid rgba(255,255,255,.08)}
+    .btn:active{transform:translateY(1px)}
+
+    .stories{max-width:980px;margin:6px auto 0; padding:8px 12px; display:flex; gap:12px; overflow:auto}
+    .story{min-width:84px; text-align:center}
+    .ring{width:72px;height:72px;border-radius:50%; padding:3px; margin:0 auto 6px;
+      background:
+        conic-gradient(from 0deg, var(--pink), var(--blue), var(--rose), var(--magenta), var(--pink));
+      box-shadow:0 0 0 3px #10060f;
+    }
+    .ring > div{width:100%;height:100%;border-radius:50%;background:#120913;display:grid;place-items:center;
+      border:2px dashed rgba(255,255,255,.08)}
+    .story span{font-size:12px;opacity:.85}
+
+    .feed{max-width:980px;margin:8px auto;padding:0 12px 100px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px}
+    .card{
+      position:relative; border-radius:24px; background:linear-gradient(180deg, rgba(26,17,26,.9), rgba(16,8,16,.92));
+      border:1px solid rgba(255,255,255,.08); box-shadow:0 12px 30px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .card:before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 30%, transparent 70%, rgba(255,255,255,.05));
+    }
+    .card .top{display:flex; align-items:center; gap:10px; padding:14px 14px 0}
+    .badge{font-size:11px; padding:4px 8px; border-radius:999px; background:#1f1420; border:1px solid rgba(255,255,255,.08)}
+    .title{padding:8px 14px 0; font-weight:900; line-height:1.25; font-size:20px; font-family:'Yomogi', cursive;}
+    .meta{padding:8px 14px 10px; font-size:12px; color:#ffbfe1; display:flex; gap:8px; align-items:center}
+    .content{padding:0 14px 14px; font-size:14px; color:#f5dce7}
+    .content a{color:#ffd6e9; text-decoration:underline dotted}
+    .toolbar{display:flex; align-items:center; gap:10px; padding:10px 14px 14px}
+    .chip{font-size:11px; background:#2a1a2a; color:#ffd1e6; border:1px solid rgba(255,255,255,.06); padding:6px 10px; border-radius:999px}
+
+    .cta{
+      --c: var(--pink);
+      background:linear-gradient(180deg, #ffd6e9 0%, var(--c) 15%, #d11263 100%);
+      color:#1a0612; font-weight:900; padding:10px 16px; border-radius:18px; border:none; cursor:pointer;
+      box-shadow:
+        0 10px 0 #7b0f43,
+        0 12px 24px rgba(255,64,128,.45),
+        inset 0 2px 0 #fff;
+      text-shadow:0 1px 0 rgba(255,255,255,.65);
+    }
+    .cta:active{transform:translateY(2px); box-shadow:0 8px 0 #7b0f43, 0 8px 20px rgba(255,64,128,.45), inset 0 2px 0 #fff}
+
+    .sticker{position:absolute; font-size:42px; filter: drop-shadow(0 4px 8px var(--shadow)); opacity:.9; pointer-events:none}
+
+    footer{position:fixed; bottom:0; left:0; right:0; background:linear-gradient(180deg, transparent, rgba(10,5,10,.9));}
+    .dock{max-width:980px; margin:0 auto; display:flex; gap:12px; padding:12px; align-items:center}
+    .search{flex:1; display:flex; gap:8px}
+    input[type="text"]{flex:1; background:#1a101a; border:1px solid rgba(255,255,255,.12); color:var(--ink); padding:12px 14px; border-radius:14px}
+    .toggle{font-size:12px; opacity:.85}
+
+    ::-webkit-scrollbar{height:8px;width:8px}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg, var(--pink), var(--magenta)); border-radius:999px}
+
+    @media (max-width:420px){
+      .feed{grid-template-columns:1fr}
+      .title{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="pfp">🎀</div>
+      <div class="name">@seiji_jirai <small>地雷だけどニュースはガチ🖤</small></div>
+      <div class="actions">
+        <button class="btn ghost" id="shuffleBtn">ランダム</button>
+        <button class="btn" id="screenshotBtn">スクショモード</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stories" id="stories"></div>
+  <main class="feed" id="feed"></main>
+
+  <footer>
+    <div class="dock">
+      <div class="search">
+        <input id="q" type="text" placeholder="🔎 キーワード (例: 憲法 / 総裁選 / 日銀)" />
+        <button class="cta" id="go">ぶちアサイン🎀</button>
+      </div>
+      <label class="toggle"><input id="partyToggle" type="checkbox"/> 与党だけ</label>
+    </div>
+  </footer>
+
+<script>
+const SAMPLE_POSTS = [
+  { title: "農相・小泉進次郎たんが靖国参拝、終戦80年で議論再燃", source: "Reuters", date: "2025-08-15", url: "https://www.reuters.com/world/china/japan-minister-joins-crowds-controversial-shrine-mark-80-years-since-world-war-2025-08-15/", tags: ["歴史認識","外交","靖国"], side: "与党" },
+  { title: "与党支持低迷で予算編成と利上げ時期に不透明感", source: "Reuters", date: "2025-08-11", url: "https://www.reuters.com/business/japans-deepening-political-woes-cloud-budget-rate-hike-timing-2025-08-11/", tags: ["内政","予算","日銀"], side: "与党" },
+  { title: "韓国、靖国参拝に『深い遺憾』 首脳会談前に火花", source: "Reuters", date: "2025-08-15", url: "https://www.reuters.com/world/asia-pacific/south-korea-criticises-japanese-officials-visit-tokyo-war-shrine-2025-08-15/", tags: ["外交","韓国","靖国"], side: "外交" },
+  { title: "石破てゃの8.15スピーチ、戦争と安全保障への執心にじむ", source: "The Asahi Shimbun AJW", date: "2025-08-16", url: "https://www.asahi.com/ajw/", tags: ["政権","安保"], side: "与党" },
+  { title: "南北・米中をにらみ、日韓関係の現実路線が加速", source: "The Asahi Shimbun AJW", date: "2025-08-16", url: "https://www.asahi.com/ajw/politics/", tags: ["外交","韓国","米国"], side: "外交" },
+  { title: "自民の選挙敗北、投資家はすでに織り込み済み", source: "Reuters", date: "2025-07-20", url: "https://www.reuters.com/business/japan-ruling-partys-election-loss-is-price-investors-say-2025-07-20/", tags: ["選挙","市場","与野党"], side: "選挙" }
+];
+
+const STICKERS = ["💗","🖤","🔪","🎀","🪽","📌","✨","🩹","🕯️","🧷","💋","🖤","🧛‍♀️","🕸️"];
+const CATEGORIES = [
+  {key:"最新", emoji:"✨"},
+  {key:"外交", emoji:"🌏"},
+  {key:"与党", emoji:"🏛️"},
+  {key:"野党", emoji:"🗳️"},
+  {key:"選挙", emoji:"📊"},
+  {key:"日銀/経済", emoji:"💴"},
+  {key:"歴史・記念日", emoji:"🕯️"},
+];
+
+const feed = document.getElementById('feed');
+const q = document.getElementById('q');
+const go = document.getElementById('go');
+const partyToggle = document.getElementById('partyToggle');
+
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function makeSticker(){ const s=document.createElement('div'); s.className='sticker'; s.textContent=STICKERS[rand(0, STICKERS.length-1)]; s.style.left=rand(8,68)+'%'; s.style.top=rand(0,40)+'px'; s.style.transform=`rotate(${rand(-20,20)}deg) scale(${rand(90,120)/100})`; return s; }
+
+function replaceWords(text){
+  return text.replace(/総理/g, 'てゃ').replace(/氏/g, 'たん');
+}
+
+function card(post){
+  const el=document.createElement('article'); el.className='card';
+  const top=document.createElement('div'); top.className='top';
+  top.innerHTML=`<span class="badge">${post.source}</span> <span class="badge">${post.date}</span>`;
+  const ttl=document.createElement('div'); ttl.className='title'; ttl.textContent=replaceWords(post.title);
+  const meta=document.createElement('div'); meta.className='meta'; meta.innerHTML=`${post.side||'政治'} ・ ${post.tags.map(t=>`<span class="chip">#${t}</span>`).join('')}`;
+  const content=document.createElement('div'); content.className='content'; content.innerHTML=`<a href="${post.url}" target="_blank" rel="noopener">記事を読む→</a>`;
+  const bar=document.createElement('div'); bar.className='toolbar'; bar.innerHTML=`<button class="cta" onclick="like(this)">いいね💗</button> <button class="cta" style="--c: var(--blue)" onclick="save(this, '${post.url.replace(/'/g, "&#x27;")}')">あとで読む🧷</button>`;
+  el.append(top, ttl, meta, content, bar);
+  el.appendChild(makeSticker());
+  return el;
+}
+
+function render(list){ feed.innerHTML=''; list.forEach(p=>feed.appendChild(card(p))); }
+function search(){
+  const text=q.value.trim(); let list=[...SAMPLE_POSTS];
+  if(partyToggle.checked){ list=list.filter(p=>p.side==='与党'); }
+  if(text){ const kw=text.toLowerCase(); list=list.filter(p=>(p.title+' '+p.tags.join(' ')).toLowerCase().includes(kw)); }
+  list.sort(()=>Math.random()-.5); render(list);
+}
+function like(btn){ btn.textContent='尊い 💗x'+(1+Math.floor(Math.random()*10)); }
+function save(btn,url){ try{ const saved=JSON.parse(localStorage.getItem('saved')||'[]'); if(!saved.includes(url)){ saved.push(url); localStorage.setItem('saved', JSON.stringify(saved)); } btn.textContent='保存した🖤'; }catch(e){ btn.textContent='保存失敗🪦'; }}
+
+(function(){ const wrap=document.getElementById('stories'); CATEGORIES.forEach(c=>{ const s=document.createElement('div'); s.className='story'; s.innerHTML=`<div class="ring"><div>${c.emoji}</div></div><span>${c.key}</span>`; s.addEventListener('click', ()=>{ q.value=c.key==='最新'?'':c.key; search(); }); wrap.appendChild(s); }); })();
+
+const ssBtn=document.getElementById('screenshotBtn'); let ss=false; ssBtn.addEventListener('click', ()=>{ ss=!ss; document.querySelector('header').style.display=ss?'none':'block'; document.querySelector('footer').style.display=ss?'none':'block'; document.body.style.overflow=ss?'hidden':'auto'; ssBtn.textContent=ss?'戻す':'
